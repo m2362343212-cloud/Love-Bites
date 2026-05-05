@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>💖 点菜系统</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Comic Sans MS", "Arial Rounded MT Bold", Arial;
+
+  background:
+    radial-gradient(circle at top, rgba(255,192,203,0.4), transparent 60%),
+    linear-gradient(rgba(255,240,245,0.9), rgba(255,240,245,0.9)),
+    url("kitty.jpg");
+
+  background-size: cover;
+  background-position: center;
+}
+body {
+  padding-bottom: 70px;
+}
+/* 🎀 Header升级版 */
+.header {
+  position: relative;
+  padding: 60px 40px;
+  text-align: center;
+
+  background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ffc0cb);
+  background-size: 200% 200%;
+  animation: gradientMove 6s ease infinite;
+
+  border-bottom-left-radius: 30px;
+  border-bottom-right-radius: 30px;
+
+  box-shadow: 0 10px 30px rgba(255,105,180,0.3);
+  color: white;
+  overflow: hidden;
+}
+
+/* ✨ 动态渐变 */
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* 💖 标题 */
+.title {
+  font-size: 28px;
+  font-weight: bold;
+  text-shadow: 0 2px 10px rgba(255,255,255,0.6);
+  animation: float 3s ease-in-out infinite;
+}
+
+.menu {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+/* 💫 副标题 */
+.subtitle {
+  font-size: 14px;
+  margin-top: 8px;
+  opacity: 0.95;
+}
+
+/* 🎈 浮动效果 */
+@keyframes float {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-6px);}
+}
+
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin: 20px 0;
+}
+
+.podium-item {
+  width: 80px;
+  text-align: center;
+  border-radius: 12px;
+  color: white;
+  font-size: 12px;
+  padding: 10px;
+  margin: 0 5px;
+}
+
+.first {
+  height: 120px;
+  background: gold;
+}
+
+.second {
+  height: 90px;
+  background: silver;
+}
+
+.third {
+  height: 70px;
+  background: #cd7f32;
+}
+
+.checkout-btn {
+  width: 100%;
+  height: 45px;
+
+  border-radius: 12px; /* ❌ 不要50%，改成矩形 */
+  
+  background: linear-gradient(135deg, #ff85c1, #ff69b4);
+  color: white;
+  border: none;
+
+  font-size: 16px;
+  cursor: pointer;
+
+  box-shadow: 0 6px 15px rgba(255,105,180,0.3);
+
+  transition: 0.2s;
+}
+
+.checkout-btn:hover {
+  transform: scale(1.05);
+}
+
+.checkout-btn:active {
+  transform: scale(0.95);
+}
+
+
+/* 📦 卡片升级 */
+.card {
+  display: flex;
+  background: rgba(255,255,255,0.9);
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 18px;
+  align-items: center;
+
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: 0.25s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 10px 25px rgba(255,105,180,0.2);
+}
+
+/* 🍓 图片更可爱 */
+.card img {
+  width: 85px;
+  height: 85px;
+  border-radius: 15px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.container {
+  display: flex;
+  height: calc(100vh - 160px); /* header高度预留 */
+}
+
+.container, .history {
+  transition: opacity 0.3s;
+}
+
+/* ➕按钮升级 */
+button {
+  background: linear-gradient(135deg, #ff69b4, #ff85c1);
+  border: none;
+  color: white;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(255,105,180,0.3);
+
+  transition: 0.2s;
+}
+
+#wheel-container {
+  width: 220px;
+  height: 220px;
+  margin: 20px auto;
+  position: relative;
+}
+
+#wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 5px solid #ff69b4;
+  transition: transform 3s ease-out;
+}
+
+#wheel div {
+  position: absolute;
+}
+
+#wheel-container::after {
+  content: "▼";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  color: #ff69b4;
+}
+
+button:active {
+  transform: scale(0.9);
+}
+
+button {
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.2);
+}
+
+/* 🛒按钮跳动 */
+.cart-btn {
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  background: #ff69b4;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 30px;
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(255,105,180,0.4);
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% {transform: translateY(0);}
+  50% {transform: translateY(-5px);}
+}
+
+.change-btn {
+  width: 100%;
+  height: 40px;
+
+  border-radius: 12px;
+  font-size: 14px;
+
+  background: linear-gradient(135deg, #ff85c1, #ff69b4);
+  color: white;
+  border: none;
+
+  margin-top: 8px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px rgba(255,105,180,0.3);
+}
+
+.rank-btn {
+  font-size: 26px;          /* ⭐ 图标变大 */
+  width: 44px;
+  height: 44px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd700, #ffb400);
+
+  box-shadow: 0 6px 15px rgba(255, 180, 0, 0.4);
+
+  cursor: pointer;
+
+  animation: pulse 1.2s infinite;
+  transition: 0.2s;
+   position: relative;  /* ⭐ 必须 */
+}
+
+#rank-tip {
+  position: absolute;
+
+  top: -35px;   /* ⭐ 在按钮上面 */
+  right: 0;
+
+  background: #893159;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 12px;
+
+  font-size: 12px;
+  white-space: nowrap;
+
+  animation: bounce 1s infinite;
+}
+
+.rank-btn:hover {
+  transform: scale(1.2);
+}
+
+.rank-btn:active {
+  transform: scale(0.9);
+}
+
+/* 悬停效果 */
+.change-btn:hover {
+  transform: scale(1.05);
+}
+
+/* 点击效果 */
+.change-btn:active {
+  transform: scale(0.95);
+}
+
+#wheel {
+  position: relative;  /* ⭐ 必须 */
+}
+
+.cart-popup {
+  position: fixed;   /* ⭐ 必加 */
+  bottom: 130px;
+  right: 20px;
+  width: 260px;
+
+  background: rgba(255,255,255,0.95);
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 999; /* ⭐ 防止被盖住 */
+}
+.cart-popup.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+
+  padding: 10px 14px;
+  margin: 15px 0 10px;
+
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #ff85c1, #ff69b4);
+  color: white;
+
+  box-shadow: 0 6px 15px rgba(255,105,180,0.3);
+
+  display: inline-block;
+}
+
+/* 🎀 左侧菜单 */
+.sidebar {
+  width: 100px;
+  height: 100%;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(8px);
+  border-right: 1px solid rgba(255,192,203,0.3);
+}
+
+.sidebar div {
+  padding: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sidebar div:hover {
+  background: rgba(255,182,193,0.4);
+  transform: translateX(4px);
+}
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  height: 60px;
+
+  display: flex;              /* ⭐ 核心 */
+  justify-content: space-around;
+  align-items: center;
+
+  background: white;
+  border-top: 1px solid #eee;
+}
+
+.tabbar div {
+  flex: 1;
+  text-align: center;
+  transition: 0.2s;
+  padding: 6px 0;
+}
+
+
+/* ⭐ 当前选中 */
+
+.tabbar .active {
+
+  color: #ff69b4;
+
+  font-weight: bold;
+
+  transform: scale(1.1);
+
+}
+
+/* 👆 点击瞬间效果 */
+
+.tabbar div:active {
+
+  transform: scale(0.9);
+
+}
+
+.history {
+  padding-bottom: 80px;
+}
+
+
+.ranking {
+  padding: 10px;
+}
+
+.rank-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: white;
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 15px;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: 0.2s;
+}
+
+.rank-card:hover {
+  transform: scale(1.03);
+}
+
+#ranking-popup.show {
+  animation: pop 0.3s ease;
+}
+
+.rank-btn {
+  position: relative;
+  z-index: 10;
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(-20px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+
+.medal {
+  font-size: 22px;
+}
+
+.food {
+  flex: 1;
+  margin-left: 10px;
+}
+
+.count {
+  color: gray;
+}
+
+/* 🥇 特效 */
+.rank-0 {
+  background: linear-gradient(135deg, #fff5cc, #ffe066);
+}
+
+/* 🥈 */
+.rank-1 {
+  background: linear-gradient(135deg, #f0f0f0, #d9d9d9);
+}
+
+/* 🥉 */
+.rank-2 {
+  background: linear-gradient(135deg, #ffe0cc, #ffb366);
+}
+
+.stars span {
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.stars span:hover {
+  transform: scale(1.3);
+}
+
+.cat-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #ff85c1;
+  font-size: 20px;
+  transition: 0.2s;
+}
+
+.cat-btn.active {
+  background: #ff1493;
+  transform: scale(1.2);
+  box-shadow: 0 0 10px rgba(255,105,180,0.6);
+}
+
+
+/* 🧊 冰箱整体 */
+.fridge {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(#e6f7ff, #ffffff);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+/* 🚪 冰箱门 */
+.fridge-door {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #d0f0ff, #aee4ff);
+  border-radius: 20px;
+  z-index: 2;
+
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+/* 🚪 打开状态 */
+.fridge.open .fridge-door {
+  transform: rotateY(-75deg);
+}
+
+.fridge-inside div:hover {
+  transform: scale(1.15) rotate(-3deg);
+  background: #ffb6c1;
+}
+
+/* 打开后显示 */
+.fridge.open .fridge-inside {
+  opacity: 1;
+}
+
+/* 🍓 食材 */
+.fridge-inside div {
+  padding: 6px 10px;
+  background: #ffe4ec;
+  border-radius: 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.fridge-inside div:hover {
+  transform: scale(1.1);
+  background: #ffb6c1;
+}
+
+/* 🚪 门把手 */
+.handle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 6px;
+  height: 40px;
+  background: #888;
+  border-radius: 10px;
+  transform: translateY(-50%);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎀 标题 -->
+
+<div class="header">
+
+  <div class="title">🍽️ Aria专属厨房 👩‍🍳</div>
+
+  <div class="subtitle">今天想吃什么呀宝贝 💕</div>
+
+</div>
+
+<!-- ================= 厨房 ================= -->
+
+<div class="container">
+
+  <!-- 分类 -->
+
+  <div class="sidebar">
+
+    <div onclick="selectWheelCategory('veg')">🥬 蔬菜</div>
+
+    <div onclick="selectWheelCategory('egg')">🥚 鸡蛋</div>
+
+    <div onclick="selectWheelCategory('meat')">🍖 荤菜</div>
+
+    <div onclick="selectWheelCategory('soup')">🍲 汤</div>
+
+    <div onclick="selectWheelCategory('main')">🍚 主食</div>
+
+    <div onclick="selectWheelCategory('dessert')">🍰 甜品</div>
+
+  </div>
+
+  <!-- 菜单 -->
+
+  <div class="menu">
+
+    <input 
+
+      type="text" 
+
+      id="search"
+
+      placeholder="🔍 搜索想吃的菜..."
+
+      oninput="searchFood()"
+
+      style="width:100%;padding:10px;margin-bottom:10px;border-radius:12px;border:none;outline:none;"
+
+    >
+
+    <div id="menu"></div>
+
+  </div>
+
+</div>
+
+<!-- ================= 历史 ================= -->
+
+<div class="history" id="history" style="display:none;">
+
+  <!-- ✅ 标题必须在上面 -->
+
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:15px;">
+
+    <h3>📜 点单历史</h3>
+
+    <div class="rank-btn" onclick="toggleRanking()">
+
+      🏆
+
+      <div id="rank-tip">点这里看排行榜</div>
+
+    </div>
+
+  </div>
+
+  <!-- ✅ 再放列表 -->
+
+  <div id="history-list"></div>
+
+  <!-- 排行榜弹窗 -->
+
+  <div id="ranking-popup" style="
+
+    position:absolute;
+
+    top:60px;
+
+    right:15px;
+
+    width:260px;
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:12px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+
+    opacity:0;
+
+    transform:translateY(-10px);
+
+    pointer-events:none;
+
+    transition:0.3s;
+
+    z-index:999;
+
+  ">
+
+    <h3>🏆 排行榜</h3>
+
+    <div id="ranking-list"></div>
+
+  </div>
+
+</div>
+
+<!-- ================= AI页面 ================= -->
+
+<div id="ai" style="display:none;padding:15px;">
+
+  <!-- 🎡 转盘 -->
+
+  <h3 class="section-title">🎡 灵感转盘</h3>
+
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+
+    <button class="cat-btn" onclick="selectWheelCategory('veg', this)">🥬</button>
+
+    <button class="cat-btn" onclick="selectWheelCategory('egg', this)">🥚</button>
+
+    <button class="cat-btn" onclick="selectWheelCategory('meat', this)">🍖</button>
+
+    <button class="cat-btn" onclick="selectWheelCategory('soup', this)">🍲</button>
+
+    <button class="cat-btn" onclick="selectWheelCategory('main', this)">🍚</button>
+
+    <button class="cat-btn" onclick="selectWheelCategory('dessert', this)">🍰</button>
+
+  </div>
+
+  <div id="current-cat" style="text-align:center;color:#ff69b4;font-weight:bold;">
+
+    当前：🥬 蔬菜
+
+  </div>
+
+  <div id="wheel-container">
+
+    <div id="wheel"></div>
+
+  </div>
+
+  <button onclick="spinWheel()" style="width:100%;height:40px;border-radius:10px;">
+
+    🎯 转一下看看吃啥
+
+  </button>
+
+  <div id="wheel-result" style="text-align:center;color:#ff69b4;"></div>
+
+  <!-- 💖 推荐 -->
+
+  <div class="section-title">💖 今日推荐</div>
+
+  <div id="smart-recommend"></div>
+
+  <!-- 🧊 冰箱（必须在 AI 里面） -->
+
+  <div class="section-title">🧊 灵感冰箱</div>
+
+  <input 
+
+    id="ingredient-input"
+
+    placeholder="输入食材，比如：鸡蛋 土豆 🥚🥔"
+
+    onkeydown="addIngredient(event)"
+
+    style="width:100%;padding:10px;border-radius:12px;border:none;margin-bottom:10px;"
+
+  >
+
+  <div id="fridge" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+
+  <div style="background:#fff0f5;border-radius:15px;padding:12px;text-align:center;">
+
+    <div id="ai-result" style="color:#ff69b4;"></div>
+
+  </div>
+
+</div>
+
+<!-- 🛒 -->
+ <div class="cart-btn" onclick="toggleCart()">
+
+  🛒 <span id="cart-count">0</span>
+
+</div>
+
+<div class="cart-popup" id="cart-popup">
+
+  <h3>🛒 已点菜单</h3>
+
+  <div id="cart-list"></div>
+
+ <button class="checkout-btn" onclick="checkout()">💖 确认点单</button>
+
+</div>
+
+<!-- 底部 -->
+
+<div class="tabbar">
+
+  <div onclick="showPage('menu')">厨房</div>
+
+  <div onclick="showPage('history')">历史</div>
+
+  <div onclick="showPage('ai')">🍽️ 灵感</div>
+
+</div>
+
+<script>
+
+let cart = [];
+let countMap = JSON.parse(localStorage.getItem("countMap") || "{}");
+let history = JSON.parse(localStorage.getItem("history") || "[]");
+let historyPage = document.getElementById('history');
+let ratingMap = {};
+let fridgeList = [
+  "鸡蛋","番茄","土豆","青椒","牛肉","鸡肉","胡萝卜","豆腐"
+];
+let commentMap = JSON.parse(localStorage.getItem("commentMap") || "{}");
+let currentWheelCategory = "veg"; // 默认
+ratingMap = JSON.parse(localStorage.getItem("ratingMap") || "{}");
+
+/* 数据 */
+
+const data = {
+
+  veg: [
+    {name:"清炒西兰花", img: "清炒西兰花｜脆嫩不发黄，营养不流失_1_轻松做美食_来自小红书网页版.jpg"}, 
+    {name:"鸡胸肉西兰花", img: "口蘑鸡胸肉炒西兰花.jpg"}, 
+    {name:"凉拌黄瓜", img: "凉拌黄瓜.jpg"},
+    {name:"蟹柳滑蛋", img: "蟹柳滑蛋.jpg"},
+    {name:"蒜香油麦菜", img: "蒜香油麦菜.jpg"},
+    {name:"酸辣土豆丝",img:"酸辣土豆丝.jpg"}, 
+    {name:"干煸四季豆",img:"干煸四季豆.jpg"}, 
+    {name:"白灼菜心", img: "白灼菜心.jpg"},
+    {name:"番茄炒蛋", img: "番茄炒蛋.jpg"}, 
+    {name:"蒜蓉空心菜",img:"炝炒空心菜.jpg"},
+    {name:"手撕包菜", img: "手撕包菜.jpg"}, 
+    {name:"蒜炒生菜", img: "蒜炒生菜.jpg"},
+    {name:"豆腐抱蛋", img: "豆腐抱蛋.jpg"},
+    {name:"菠菜鸡蛋", img: "菠菜鸡蛋.jpg"}, 
+    {name:"蒜香茄子", img: "蒜香茄子.jpg"},
+    {name:"蒜蓉西兰花", img: "蒜蓉西兰花.jpg"}, 
+    {name:"韭菜炒蛋", img: "韭菜炒蛋.jpg"},
+    {name:"凉拌豆腐", img: "凉拌豆腐.jpg"},
+    {name:"皮蛋豆腐", img: "皮蛋豆腐.jpg"}
+  ],
+
+  egg: [
+  {name:"炒蛋", img: "炒蛋.jpg"},
+  {name:"公瑾爆蛋", img: "公瑾爆蛋.jpg"},
+  {name:"豆腐抱蛋", img: "豆腐抱蛋.jpg"},
+  {name:"菠菜鸡蛋", img: "菠菜鸡蛋.jpg"}, 
+  {name:"番茄炒蛋", img: "番茄炒蛋.jpg"},
+  {name:"蟹柳滑蛋", img: "蟹柳滑蛋.jpg"},
+  {name:"韭菜炒蛋", img: "韭菜炒蛋.jpg"},
+  {name:"虾仁滑蛋", img: "虾仁滑蛋.jpg"},
+  {name:"紫菜蛋花汤", img: "紫菜蛋花汤.jpg"},
+  {name:"鸡蛋羹", img: "鸡蛋羹.jpg"}
+],
+
+  meat: [
+    {name:"红烧肉", img: "红烧肉.jpg"},
+    {name:"糖醋排骨", img: "糖醋排骨.jpg"},
+    {name:"红烧肉鲍鱼", img: "红烧肉鲍鱼.jpg"}, 
+    {name:"葱油鲍鱼", img: "葱油鲍鱼.jpg"},
+    {name:"可乐鸡翅", img: "可乐鸡翅.jpg"},
+    {name:"土豆炖牛腩", img: "土豆炖牛腩.jpg"}, 
+    {name:"咖喱牛腩", img: "咖喱牛腩.jpg"},
+    {name:"黄焖鸡", img: "黄焖鸡.jpg"},
+    {name:"蒜蓉粉丝鲍鱼", img: "蒜蓉粉丝鲍鱼.jpg"},
+    {name:"红烧排骨", img: "红烧排骨.jpg"}, 
+    {name:"椒盐蒜香排骨", img: "椒盐蒜香排骨.jpg"},
+    {name:"小炒牛肉", img: "小炒牛肉.jpg"},
+    {name:"红烧鸡腿", img: "红烧鸡腿.png"}
+  ],
+
+  soup: [
+    {name:"番茄蛋汤", img: "番茄蛋汤.jpg"}, 
+    {name:"紫菜蛋花汤", img: "紫菜蛋花汤.jpg"}, 
+    {name:"冬瓜排骨汤", img: "冬瓜排骨汤.jpg"}, 
+    {name:"鸡汤", img: "鸡汤.jpg"}, 
+    {name:"玉米排骨汤", img: "玉米排骨汤.jpg"},
+    {name:"萝卜牛肉汤", img: "萝卜牛肉汤.jpg"}, 
+    {name:"鱼汤", img: "鱼汤.png"},
+    {name:"海带排骨汤", img: "海带排骨汤.jpg"},
+    {name:"白菜豆腐汤", img: "白菜豆腐汤.jpg"},
+  ],
+
+  main: [
+    {name:"米饭", img: "米饭.jpg"}, 
+    {name:"三文鱼焖饭", img: "三文鱼焖饭.png"},
+    {name:"韩式拌饭", img: "韩式拌饭.jpg"},
+    {name:"蛋炒饭", img: "蛋炒饭.jpg"},
+    {name:"肥牛滑蛋饭", img: "肥牛滑蛋饭.jpg"}, 
+    {name:"咖喱饭", img: "咖喱饭.jpg"},
+    {name:"照烧鸡腿饭", img: "照烧鸡腿饭.jpg"},
+  ],
+
+  dessert: [
+    {name:"巧克力慕斯", img: "巧克力慕斯.jpg"},
+    {name:"原味巴斯克", img: "原味巴斯克.jpg"},
+    {name:"抹茶巴斯克", img: "抹茶巴斯克.jpg"},
+    {name:"提拉米苏", img: "提拉米苏.jpg"},
+    {name:"生巧瑞士卷", img: "生巧瑞士卷.jpg"},
+  ]
+};
+
+const recipeDB = [
+
+  // 🥚 鸡蛋万能
+  { food: "番茄炒蛋", ingredients: ["番茄","鸡蛋"] },
+  { food: "青椒炒蛋", ingredients: ["青椒","鸡蛋"] },
+  { food: "黄瓜炒蛋", ingredients: ["黄瓜","鸡蛋"] },
+  { food: "菠菜炒蛋", ingredients: ["菠菜","鸡蛋"] },
+  { food: "韭菜炒蛋", ingredients: ["韭菜","鸡蛋"] },
+  { food: "娃娃菜鸡蛋汤", ingredients: ["娃娃菜","鸡蛋"] },
+  { food: "娃娃菜炒蛋", ingredients: ["娃娃菜","鸡蛋"] },
+  { food: "土豆炒蛋", ingredients: ["土豆","鸡蛋"] },
+  { food: "洋葱炒蛋", ingredients: ["洋葱","鸡蛋"] },
+  { food: "虾仁滑蛋", ingredients: ["虾仁","鸡蛋"] },
+
+  // 🥔 土豆系列
+  { food: "酸辣土豆丝", ingredients: ["土豆","辣椒"] },
+  { food: "土豆烧牛肉", ingredients: ["土豆","牛肉"] },
+  { food: "土豆炖鸡", ingredients: ["土豆","鸡肉"] },
+  { food: "土豆胡萝卜炖肉", ingredients: ["土豆","胡萝卜","猪肉"] },
+  { food: "土豆青椒肉丝", ingredients: ["土豆","青椒","猪肉"] },
+  { food: "土豆鸡蛋饼", ingredients: ["土豆","鸡蛋"] },
+
+  // 🥬 绿叶菜
+  { food: "蒜蓉生菜", ingredients: ["生菜","蒜"] },
+  { food: "清炒小白菜", ingredients: ["小白菜"] },
+  { food: "蒜蓉空心菜", ingredients: ["空心菜","蒜"] },
+  { food: "手撕包菜", ingredients: ["包菜"] },
+  { food: "娃娃菜粉丝煲", ingredients: ["娃娃菜","粉丝"] },
+  { food: "娃娃菜炖豆腐", ingredients: ["娃娃菜","豆腐"] },
+
+  // 🥩 肉类组合
+  { food: "青椒炒肉", ingredients: ["青椒","猪肉"] },
+  { food: "回锅肉", ingredients: ["猪肉","青椒"] },
+  { food: "蒜苔炒肉", ingredients: ["蒜苔","猪肉"] },
+  { food: "宫保鸡丁", ingredients: ["鸡肉","花生"] },
+  { food: "可乐鸡翅", ingredients: ["鸡翅","可乐"] },
+  { food: "红烧肉", ingredients: ["猪肉"] },
+  { food: "小炒牛肉", ingredients: ["牛肉","辣椒"] },
+
+  // 🍲 汤类
+  { food: "番茄蛋汤", ingredients: ["番茄","鸡蛋"] },
+  { food: "紫菜蛋花汤", ingredients: ["紫菜","鸡蛋"] },
+  { food: "冬瓜排骨汤", ingredients: ["冬瓜","排骨"] },
+  { food: "玉米排骨汤", ingredients: ["玉米","排骨"] },
+  { food: "萝卜牛肉汤", ingredients: ["萝卜","牛肉"] },
+  { food: "娃娃菜豆腐汤", ingredients: ["娃娃菜","豆腐"] },
+
+  // 🍳 豆腐
+  { food: "麻婆豆腐", ingredients: ["豆腐","猪肉"] },
+  { food: "家常豆腐", ingredients: ["豆腐","青椒"] },
+  { food: "豆腐炒蛋", ingredients: ["豆腐","鸡蛋"] },
+  { food: "豆腐炖白菜", ingredients: ["豆腐","白菜"] },
+
+  // 🍝 主食
+  { food: "蛋炒饭", ingredients: ["米饭","鸡蛋"] },
+  { food: "扬州炒饭", ingredients: ["米饭","鸡蛋","火腿"] },
+  { food: "咖喱鸡肉饭", ingredients: ["鸡肉","土豆","胡萝卜"] },
+  { food: "牛肉面", ingredients: ["牛肉","面条"] },
+  { food: "鸡蛋面", ingredients: ["鸡蛋","面条"] },
+
+  // 🧠 常见组合补全（非常关键！！！）
+  { food: "鸡蛋土豆番茄", ingredients: ["鸡蛋","土豆","番茄"] },
+  { food: "青椒鸡蛋土豆", ingredients: ["青椒","鸡蛋","土豆"] },
+  { food: "番茄鸡蛋面", ingredients: ["番茄","鸡蛋","面条"] },
+  { food: "鸡蛋炒米饭", ingredients: ["鸡蛋","米饭"] },
+  { food: "青椒鸡蛋", ingredients: ["青椒","鸡蛋"] },
+  { food: "土豆青椒", ingredients: ["土豆","青椒"] },
+
+  // 🆘 fallback（防止啥都匹配不到）
+  { food: "随便炒个鸡蛋", ingredients: ["鸡蛋"] },
+  { food: "清炒蔬菜", ingredients: ["青菜"] },
+  { food: "乱炖", ingredients: ["土豆","肉"] }
+
+];
+
+/* 显示分类 */
+function showCategory(cat) {
+
+  currentCategory = cat;
+
+  // ⭐ 清空搜索
+  document.getElementById("search").value = "";
+
+  let menu = document.getElementById("menu");
+  menu.innerHTML = "";
+
+  data[cat].forEach(item => {
+    let count = countMap[item.name] || 0;
+
+menu.innerHTML += `
+  <div class="card">
+    <img src="${item.img || ('https://source.unsplash.com/100x100/?' + item.name)}">
+
+    <div class="info">
+      <div>${item.name}</div>
+
+      <div style="font-size:12px;color:gray;">
+        他点了 ${count} 次 💕
+      </div>
+
+      <div style="font-size:12px;color:#ff69b4;">
+        ⭐ ${getAvg(item.name)}
+      </div>
+
+    </div>
+
+    <button onclick="add('${item.name}')">+</button>
+  </div>
+`;
+  });
+}
+/* 购物车显示 */
+function toggleCart() {
+
+  let popup = document.getElementById("cart-popup");
+
+  popup.classList.toggle("show");
+}
+/* 更新购物车 */
+function updateCart() {
+  let list = document.getElementById("cart-list");
+
+  if (cart.length === 0) {
+    list.innerHTML = `
+      <div style="text-align:center;color:gray;padding:10px;">
+        还没点菜 🥺
+      </div>
+    `;
+  } else {
+    list.innerHTML = "";
+
+    cart.forEach((item, index) => {
+      list.innerHTML += `
+        <div class="cart-item">
+          ${item}
+          <span onclick="removeItem(${index})">❌</span>
+        </div>
+      `;
+    });
+  }
+
+  document.getElementById("cart-count").innerText = cart.length;
+}
+
+/* 删除 */
+function removeItem(index) {
+  cart.splice(index, 1);
+  document.getElementById("cart-count").innerText = cart.length;
+  updateCart();
+}
+
+/* 默认显示 */
+showCategory("veg");
+renderWheel(); 
+function add(name) {
+
+  cart.push(name);
+
+  countMap[name] = (countMap[name] || 0) + 1;
+
+  localStorage.setItem("countMap", JSON.stringify(countMap)); // ⭐
+
+  document.getElementById("cart-count").innerText = cart.length;
+
+  updateCart();
+  showCategory(currentCategory);
+
+  document.getElementById("cart-popup").classList.add("show");
+}
+
+function renderRanking() {
+
+  let list = document.getElementById("ranking-list");
+
+  let arr = Object.keys(countMap).map(name => ({
+    name,
+    count: countMap[name]
+  }));
+
+  arr.sort((a, b) => b.count - a.count);
+
+  let top3 = arr.slice(0, 3);
+
+  list.innerHTML = `
+    <div class="podium">
+
+      <div class="podium-item second">
+        🥈<br>${top3[1]?.name || "-"}<br>${top3[1]?.count || 0}次
+      </div>
+
+      <div class="podium-item first">
+        🥇<br>${top3[0]?.name || "-"}<br>${top3[0]?.count || 0}次
+      </div>
+
+      <div class="podium-item third">
+        🥉<br>${top3[2]?.name || "-"}<br>${top3[2]?.count || 0}次
+      </div>
+
+    </div>
+  `;
+}
+
+function toggleRanking() {
+  let box = document.getElementById("ranking-popup");
+
+  if (box.style.opacity == 1) {
+    box.style.opacity = 0;
+    box.style.transform = "translateY(-10px)";
+    box.style.pointerEvents = "none";
+  } else {
+    renderRanking(); // ⭐ 每次打开刷新
+    box.style.opacity = 1;
+    box.style.transform = "translateY(0)";
+    box.style.pointerEvents = "auto";
+  }
+}
+
+function renderHistory() {
+  let list = document.getElementById("history-list");
+  list.innerHTML = "";
+
+  if (history.length === 0) {
+    list.innerHTML = "<div style='padding:20px;'>还没有点过菜 💔</div>";
+    return;
+  }
+
+  history.slice().reverse().forEach(order => {
+
+    let itemsHTML = order.items.map(i => `
+  <div style="margin-bottom:10px;">
+
+    <div>${i}</div>
+
+    <div style="font-size:12px;color:#ff69b4;">
+      ⭐ ${getAvg(i)}
+    </div>
+
+    <div class="stars">
+      ${renderStars(i)}
+    </div>
+
+    <!-- 💌 留言输入框 -->
+    <input 
+      placeholder="说点什么💖"
+      onchange="comment('${i}', this.value)"
+      style="
+        width:100%;
+        margin-top:5px;
+        border-radius:10px;
+        border:none;
+        padding:6px;
+      "
+    >
+
+    <!-- 💬 显示留言 -->
+    <div style="
+  font-size:12px;
+  background:#ffe4ec;
+  padding:5px 10px;
+  border-radius:15px;
+  margin-top:5px;
+  display:inline-block;
+">
+  ${(commentMap[i] || []).join(" ❤️ ")}
+</div>
+`).join("");
+
+    list.innerHTML += `
+      <div class="card">
+        <div>
+          <div style="font-weight:bold;">🧾 一次点单</div>
+          <div style="font-size:12px;color:gray;">${order.time}</div>
+          <div style="margin-top:5px;">
+            ${itemsHTML}
+          </div>
+        </div>
+      </div>
+    `;
+  });
+}
+let timer;
+
+
+let selected = [];
+function addIngredient(e) {
+
+  if (e.key !== "Enter") return;
+
+  let val = e.target.value.trim();
+
+  if (!val) return;
+
+  // 支持多个输入（空格分割）
+  let items = val.split(/[\s,，]+/);
+
+  items.forEach(item => {
+    if (!selected.includes(item)) {
+      selected.push(item);
+    }
+  });
+
+  e.target.value = "";
+
+  renderFridge();
+  generateSmartFood();
+}
+
+function selectIngredient(item) {
+
+  if (!selected.includes(item)) {
+    selected.push(item);
+  } else {
+    selected = selected.filter(i => i !== item);
+  }
+
+  renderFridge(); // ⭐ 重新渲染（关键）
+  generateSmartFood();
+}
+
+function selectWheelCategory(cat, el) {
+
+  currentWheelCategory = cat;
+
+  // ⭐ 1. 按钮高亮
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+
+  // ⭐ 2. 分类文字
+  let map = {
+    veg: "🥬 蔬菜",
+    egg: "🥚 鸡蛋",
+    meat: "🍖 荤菜",
+    soup: "🍲 汤",
+    main: "🍚 主食",
+    dessert: "🍰 甜品"
+  };
+
+  let catBox = document.getElementById("current-cat");
+  if (catBox) {
+    catBox.innerText = "当前：" + map[cat];
+  }
+
+  // ⭐ 3. 切换数据
+  showCategory(cat);
+  renderWheel();
+
+  // ⭐ 4. 自动推荐（👉 就是你那段代码，放这里）
+  let list = data[cat];
+  let random = list[Math.floor(Math.random() * list.length)];
+
+  document.getElementById("wheel-result").innerHTML =
+    `💡 推荐：<b>${random.name}</b>`;
+}
+
+function renderFridge() {
+  let box = document.getElementById("fridge");
+  box.innerHTML = "";
+
+  selected.forEach(item => {
+    box.innerHTML += `
+      <div onclick="removeIngredient('${item}')"
+        style="
+          padding:6px 12px;
+          border-radius:20px;
+          background:#ff69b4;
+          color:white;
+          font-size:12px;
+          cursor:pointer;
+        "
+      >
+        ${item} ❌
+      </div>
+    `;
+  });
+}
+
+function removeIngredient(item) {
+  selected = selected.filter(i => i !== item);
+
+  renderFridge();
+  generateSmartFood();
+}
+
+function generateSmartFood() {
+
+  if (selected.length === 0) {
+    document.getElementById("ai-result").innerHTML = "先加点食材吧 🥺";
+    return;
+  }
+
+  // ✅ 1. 完全匹配
+  let exact = recipeDB.filter(item =>
+    selected.every(ing => item.ingredients.includes(ing))
+  );
+
+  if (exact.length > 0) {
+    let pick = exact[Math.floor(Math.random() * exact.length)];
+    document.getElementById("ai-result").innerHTML =
+      `🎯 完美匹配：<b>${pick.food}</b>`;
+    return;
+  }
+
+  // ✅ 2. 找“最接近”的（不会乱推荐）
+  let best = recipeDB.map(item => {
+    let match = selected.filter(i =>
+      item.ingredients.includes(i)
+    ).length;
+
+    return {...item, match};
+  });
+
+  best.sort((a,b)=>b.match-a.match);
+
+  let top = best[0];
+
+  if (top.match === 0) {
+    document.getElementById("ai-result").innerHTML = "🥺 完全做不了...";
+    return;
+  }
+
+  document.getElementById("ai-result").innerHTML = `
+    💡 最接近：<b>${top.food}</b>
+    <br><small>匹配 ${top.match}/${selected.length} 个食材</small>
+  `;
+}
+
+function toggleFridge() {
+  document.querySelector(".fridge").classList.toggle("open");
+}
+
+function toggleFridge() {
+  let fridge = document.querySelector(".fridge");
+  fridge.classList.toggle("open");
+
+  if (fridge.classList.contains("open")) {
+    setTimeout(() => {
+      renderFridge(); // 打开后再加载食材
+    }, 300);
+  }
+}
+
+function searchFood() {
+
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+
+    let keyword = document.getElementById("search").value.toLowerCase();
+
+    let menu = document.getElementById("menu");
+    menu.innerHTML = "";
+
+    let list = data[currentWheelCategory];
+    let result = list.filter(item =>
+      item.name.toLowerCase().includes(keyword)
+    );
+
+    result.forEach(item => {
+      let count = countMap[item.name] || 0;
+
+      menu.innerHTML += `
+        <div class="card">
+          <img src="${item.img}">
+          <div class="info">
+            <div>${item.name}</div>
+            <div style="font-size:12px;color:gray;">
+              他点了 ${count} 次 💕
+            </div>
+          </div>
+          <button onclick="add('${item.name}')">+</button>
+        </div>
+      `;
+    });
+
+    if (keyword.length >= 2 && result.length === 0) {
+      alert("没找到这个菜 🥺");
+    }
+
+  }, 500); // ⭐ 延迟
+}
+
+function getFavorite() {
+  let map = {};
+  history.forEach(i => {
+    map[i.name] = (map[i.name] || 0) + 1;
+  });
+
+  let fav = Object.keys(map).sort((a,b)=>map[b]-map[a])[0];
+  return fav;
+}
+
+
+function checkout() {
+
+  if (cart.length === 0) {
+    alert("还没点菜呢 😏");
+    return;
+  }
+
+  history.push({
+    time: new Date().toLocaleString(),
+    items: [...cart]
+  });
+
+  cart = [];
+
+  document.getElementById("cart-count").innerText = 0;
+  updateCart();
+
+  alert("点单成功 💕");
+
+  renderHistory(); // ⭐刷新历史
+  renderRanking(); // ⭐刷新排行榜
+  showPage('history'); // ⭐跳到历史页
+  localStorage.setItem("history", JSON.stringify(history));
+}
+
+function showPage(page) {
+
+  let container = document.querySelector('.container');
+  let historyBox = document.getElementById('history');
+  let ai = document.getElementById('ai');
+
+  container.style.display = page === 'menu' ? 'flex' : 'none';
+  historyBox.style.display = page === 'history' ? 'block' : 'none';
+  ai.style.display = page === 'ai' ? 'block' : 'none';
+
+  if (page === 'history') {
+    renderHistory();
+    renderRanking(); 
+  }
+
+  if (page === 'ai') {
+  renderFridge();  
+  renderWheel();
+  renderTodayRecommend();
+}
+
+}
+
+function renderTodayRecommend() {
+  let box = document.getElementById("smart-recommend");
+
+  let list = data[currentWheelCategory];
+
+  if (!list || list.length === 0) {
+    box.innerHTML = "暂无推荐 🥺";
+    return;
+  }
+
+  let picks = [];
+
+  while (picks.length < 3 && picks.length < list.length) {
+    let random = list[Math.floor(Math.random() * list.length)];
+    if (!picks.includes(random)) {
+      picks.push(random);
+    }
+  }
+
+ box.innerHTML = picks.map(item => `
+
+  <div class="card">
+
+    <div style="flex:1">${item.name}</div>
+
+    <button onclick="add('${item.name}')">+</button>
+
+  </div>
+
+`).join("");
+}
+
+function renderStars(name) {
+  let html = "";
+
+  for (let i = 1; i <= 5; i++) {
+    html += `<span onclick="rate('${name}', ${i})">⭐</span>`;
+  }
+
+  return html;
+}
+
+function rate(name, score) {
+
+   // 🚫 防止重复评分（放最前面！！）
+
+  if (ratingMap[name] && ratingMap[name].length > 0) {
+
+    alert("已经评价过啦 💕");
+
+    return;
+
+  }
+
+  if (!ratingMap[name]) {
+    ratingMap[name] = [];
+  }
+
+  ratingMap[name].push(score);
+
+  alert(name + " 被打了 " + score + " 分 💖");
+
+  showCategory(currentCategory); // 刷新UI
+  localStorage.setItem("ratingMap", JSON.stringify(ratingMap));
+}
+
+function getAvg(name) {
+
+  let arr = ratingMap[name];
+
+  if (!arr || arr.length === 0) return "暂无评分";
+
+  let avg = arr.reduce((a,b)=>a+b,0) / arr.length;
+
+  return avg.toFixed(1);
+}
+
+function comment(name, text) {
+
+  if (!commentMap[name]) {
+    commentMap[name] = [];
+  }
+
+  commentMap[name].push(text);
+
+  localStorage.setItem("commentMap", JSON.stringify(commentMap));
+
+  alert("留言成功 💌");
+}
+
+function getSmartRecommend() {
+
+  let list = data[currentWheelCategory];
+
+  // 加评分
+  let scored = list.map(item => {
+    let avg = getAvg(item.name);
+
+    return {
+      name: item.name,
+      score: avg === "暂无评分" ? 0 : parseFloat(avg)
+    };
+  });
+
+  // 按评分排序
+  scored.sort((a, b) => b.score - a.score);
+
+  // 取前三
+  return scored.slice(0, 3).map(i => i.name);
+}
+
+let currentDeg = 0;
+
+function spinWheel() {
+
+  let category = currentWheelCategory;
+  let list = data[category];
+
+  let wheel = document.getElementById("wheel");
+  let resultBox = document.getElementById("wheel-result");
+
+  let randomIndex = Math.floor(Math.random() * list.length);
+
+  let degPerItem = 360 / list.length;
+
+  let targetDeg = 360 * 5 + (randomIndex * degPerItem);
+
+  currentDeg += targetDeg;
+
+  wheel.style.transform = `rotate(${currentDeg}deg)`;
+
+  setTimeout(() => {
+
+  let categoryMap = {
+    veg: "🥬 蔬菜",
+    egg: "🥚 鸡蛋",
+    meat: "🍖 荤菜",
+    soup: "🍲 汤",
+    main: "🍚 主食",
+    dessert: "🍰 甜品"
+  };
+
+  resultBox.innerHTML = `
+    🎉 今天吃：<b>${list[randomIndex].name}</b> 💖
+  `;
+
+}, 3000);
+}
+
+function renderWheel() {
+
+  let list = data[currentWheelCategory];
+  let wheel = document.getElementById("wheel");
+  
+  if (!list || list.length === 0) return;
+
+  let deg = 360 / list.length;
+
+  // 🎨 生成扇形
+  let gradient = "";
+  let current = 0;
+
+  list.forEach((item, index) => {
+    let next = current + deg;
+    let color = index % 2 === 0 ? "#ffb6c1" : "#ffc0cb";
+    gradient += `${color} ${current}deg ${next}deg`;
+if (index !== list.length - 1) gradient += ",";
+    current = next;
+  });
+
+  wheel.style.background = `conic-gradient(${gradient})`;
+
+  // 🧠 清空旧内容（很重要）
+  wheel.innerHTML = "";
+
+  // 🧠 画文字
+  let radius = 65; // ⭐ 比之前更靠里，防止溢出
+
+wheel.innerHTML = list.map((item, i) => {
+
+  let angle = i * deg + deg / 2;
+
+  return `
+    <div style="
+      position:absolute;
+      left:50%;
+      top:50%;
+
+      transform:
+        rotate(${angle}deg)
+        translate(${radius}px)
+        rotate(${angle > 180 ? 180 : 0}deg);  /* ⭐关键：朝向中心 */
+
+      transform-origin:center;
+
+      width:60px;
+      margin-left:-30px;
+
+      text-align:center;
+      font-size:${Math.max(8, 14 - list.length * 0.3)}px; /* ⭐自动缩小 */
+
+      color:white;
+      line-height:1.2;
+
+      word-break: break-word;
+    ">
+      ${item.name}
+    </div>
+  `;
+}).join("");
+}
+
+function generateFood() {
+
+  let input = document.getElementById("ai-input").value;
+
+  if (!input) {
+    alert("先输入食材啦 🥺");
+    return;
+  }
+
+  let userIngredients = input.split(/[\s,，]+/);
+
+  let result = recipeDB.map(item => {
+  let matchCount = item.ingredients.filter(i =>
+    userIngredients.some(u => u.includes(i) || i.includes(u))
+  ).length;
+
+  return {
+    ...item,
+    matchCount
+  };
+}).filter(i => i.matchCount > 0);
+
+  if (result.length === 0) {
+    document.getElementById("ai-result").innerHTML =
+      "🥺 没想到菜…换点食材试试吧";
+    return;
+  }
+
+  // ⭐ 排序（匹配多的优先）
+  result.sort((a, b) => b.matchCount - a.matchCount);
+
+  // ⭐ 拿最优解
+  let pick = result[Math.floor(Math.random() * result.length)];
+
+  document.getElementById("ai-result").innerHTML =
+  `🍽️ 推荐你做：<b>${pick.food}</b> 💕
+   <br><small>匹配食材：${pick.matchCount}个</small>
+   <br><button class="change-btn" onclick="generateFood()">不喜欢，换一个</button>`;
+}
+
+showPage('menu');
+renderWheel();
+
+document.addEventListener("click", function(e) {
+
+    let box = document.getElementById("ranking-popup");
+
+    if (!box.contains(e.target) && e.target.innerText !== "🏆") {
+
+      box.style.opacity = 0;
+
+      box.style.pointerEvents = "none";
+
+    }
+
+  });
+
+  setTimeout(()=>{
+  let tip = document.getElementById("rank-tip");
+  if(tip) tip.style.display = "none";
+}, 6000);
+
+</script>
+
+</body>
+</html>
